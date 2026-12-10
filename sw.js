@@ -9,7 +9,7 @@ self.addEventListener('install',event=>{
     const html=await index.clone().text();
     const assets=[...html.matchAll(/(?:src|href)="(\.\/assets\/[^"]+)"/g)].map(match=>match[1]);
     if(!assets.length)throw new Error('App assets are unavailable');
-    const cache=await caches.open(prefix+'6be5baf3b212756c');
+    const cache=await caches.open(prefix+'164528a114acf650');
     await cache.addAll([...assets,'icon.svg','icon-192.png','icon-512.png','manifest.webmanifest'].map(path=>new URL(path,scope)));
     await cache.put(shell,index);
     await self.skipWaiting();
